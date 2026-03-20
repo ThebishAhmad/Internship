@@ -50,6 +50,10 @@
         .data-row { transition: background-color 0.1s; border-bottom: 1px solid #e7e5e4; }
         .data-row:hover { background-color: #ecfdf5; }
         
+        /* Contacted state styles */
+        .row-contacted { background-color: #f5f5f4; opacity: 0.7; }
+        .text-contacted { text-decoration: line-through; color: #78716c !important; }
+
         @keyframes pulse-ring {
             0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
             70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
@@ -87,12 +91,12 @@
             <div>
                 <h1 class="text-3xl font-extrabold text-stone-900 mb-2 tracking-tight">Total Extraction: <span id="headerCount" class="text-emerald-700">...</span> Verified IT Orgs</h1>
                 <p class="text-sm text-stone-600 max-w-4xl">
-                    <strong>Quality over fake quantity.</strong> All AI-generated filler has been strictly removed. This database now contains <strong>only 100% real, verified companies</strong> actively operating in Saudi Arabia, including top-tier enterprises, local startups, and the specific Dev Shops you requested. No more bounced emails from fake domains.
+                    <strong>Quality over fake quantity.</strong> All AI-generated filler has been strictly removed. This database now contains <strong>only 100% real, verified companies</strong> actively operating in Saudi Arabia. Track your progress below—checked companies are saved automatically and ignored by the bulk copy tool!
                 </p>
             </div>
             <div class="flex gap-2 w-full lg:w-auto">
-                <button onclick="copyAllVisibleEmails()" class="flex-1 lg:flex-none bg-stone-800 hover:bg-stone-700 text-white px-5 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-bold shadow-sm font-mono">
-                    <span>📋</span> COPY ALL EMAILS
+                <button onclick="copyAllVisibleEmails()" class="flex-1 lg:flex-none bg-stone-800 hover:bg-stone-700 text-white px-5 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-bold shadow-sm font-mono" title="Copies un-checked emails">
+                    <span>📋</span> COPY UNCONTACTED EMAILS
                 </button>
                 <button onclick="exportToCSV()" class="flex-1 lg:flex-none bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-bold shadow-sm font-mono">
                     <span>⬇️</span> EXPORT TO CSV
@@ -126,7 +130,7 @@
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-stone-400">🔍</span>
                         <input type="text" id="searchInput" placeholder="Search real companies, stacks, roles, or cities..." class="w-full pl-9 pr-3 py-2 bg-white border border-stone-300 text-stone-800 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono">
                     </div>
-                    <select id="sectorFilter" class="w-full md:w-1/4 px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
+                    <select id="sectorFilter" class="w-full md:w-[15%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
                         <option value="All">All Sectors</option>
                         <option value="Agency/Dev Shop">Agencies & Dev Shops</option>
                         <option value="Startup/SaaS">Tech Startups & SaaS</option>
@@ -134,12 +138,15 @@
                         <option value="Fintech/Banking">Fintech & Banking</option>
                         <option value="Gov/Enterprise">Gov & Enterprise</option>
                     </select>
-                    <select id="regionFilter" class="w-full md:w-1/4 px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
+                    <select id="regionFilter" class="w-full md:w-[15%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
                         <option value="All">All KSA Regions</option>
                         <option value="Riyadh">Riyadh Province</option>
                         <option value="Eastern">Eastern Province</option>
                         <option value="Western">Western Province</option>
                     </select>
+                    <button onclick="clearProgress()" class="w-full md:w-[20%] px-4 py-2 bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold rounded-md text-sm font-mono transition-colors whitespace-nowrap">
+                        🔄 Reset Progress
+                    </button>
                 </div>
             </div>
 
@@ -148,6 +155,7 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-stone-100 sticky top-0 z-10 shadow-sm">
                         <tr>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-10 text-center">Done</th>
                             <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/4">Real Company</th>
                             <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/6">Sector</th>
                             <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/6">Location</th>
@@ -305,7 +313,6 @@
             { name: "Brmaja", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", email: "careers@brmaja.com", stack: ["Web Solutions", "Mobile"] },
             { name: "T2", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers@t2.sa", stack: ["Software R&D", "AI", "Cloud"] },
             { name: "Sihatech", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "info@sihatech.com", stack: ["HealthTech", "Web Dev"] },
-            { name: "AIQ", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@aiq.ae", stack: ["AI", "Oil & Gas Tech"] }, // Has KSA operations
             { name: "Mozn", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@mozn.sa", stack: ["Enterprise AI", "Fraud Detection"] },
             { name: "Nami", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@nami.sa", stack: ["Fintech POS", "Mobile Dev"] },
             { name: "Haseel", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@haseelapp.com", stack: ["AgriTech E-commerce", "React"] },
@@ -372,6 +379,9 @@
         // --- State Management ---
         let currentData = [...verifiedData];
         let charts = {};
+        
+        // Load contacted emails from localStorage to persist user progress
+        let contactedList = JSON.parse(localStorage.getItem('ksa_tech_contacted')) || [];
 
         // --- DOM Elements ---
         const tableBody = document.getElementById('tableBody');
@@ -391,6 +401,30 @@
 
         // --- Core Functions ---
 
+        // Function triggered by the checkbox
+        function toggleContacted(email) {
+            if (contactedList.includes(email)) {
+                contactedList = contactedList.filter(e => e !== email);
+            } else {
+                contactedList.push(email);
+            }
+            // Save state to browser storage
+            localStorage.setItem('ksa_tech_contacted', JSON.stringify(contactedList));
+            
+            // Re-render table to visually update rows
+            renderTable();
+        }
+
+        // Reset progress entirely
+        function clearProgress() {
+            if(confirm("Are you sure you want to clear all your crossed-out progress?")) {
+                contactedList = [];
+                localStorage.removeItem('ksa_tech_contacted');
+                renderTable();
+                showToast("✅ Progress reset successfully.");
+            }
+        }
+
         function renderTable() {
             tableBody.innerHTML = '';
             
@@ -409,7 +443,14 @@
 
             currentData.forEach(company => {
                 const tr = document.createElement('tr');
-                tr.className = "data-row";
+                
+                // Determine if this company is checked off
+                const isContacted = contactedList.includes(company.email);
+                
+                // Apply visual state classes based on contacted status
+                tr.className = isContacted ? "data-row row-contacted" : "data-row";
+                const textClass = isContacted ? "text-contacted" : "";
+                const buttonClass = isContacted ? "text-contacted pointer-events-none" : "text-stone-700 hover:text-emerald-600";
                 
                 const stackStr = company.stack.join(", ");
                 
@@ -421,17 +462,23 @@
                     "Startup/SaaS": "text-pink-600 bg-pink-50"
                 };
                 const badge = sColors[company.sector] || "text-stone-600 bg-stone-100";
+                const badgeOpacity = isContacted ? "opacity-50" : "";
 
                 tr.innerHTML = `
-                    <td class="py-3 px-4 font-bold text-stone-900 truncate max-w-[200px]" title="${company.name}">${company.name}</td>
-                    <td class="py-3 px-4"><span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${badge}">${company.sector.split('/')[0]}</span></td>
-                    <td class="py-3 px-4 text-stone-600">${company.city}, <span class="text-[10px] uppercase">${company.region}</span></td>
+                    <td class="py-3 px-4 text-center">
+                        <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer" 
+                            ${isContacted ? 'checked' : ''} 
+                            onchange="toggleContacted('${company.email}')">
+                    </td>
+                    <td class="py-3 px-4 font-bold text-stone-900 truncate max-w-[200px] ${textClass}" title="${company.name}">${company.name}</td>
+                    <td class="py-3 px-4"><span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${badge} ${badgeOpacity}">${company.sector.split('/')[0]}</span></td>
+                    <td class="py-3 px-4 text-stone-600 ${textClass}">${company.city}, <span class="text-[10px] uppercase">${company.region}</span></td>
                     <td class="py-3 px-4">
-                        <button onclick="copyToClipboard('${company.email}')" class="text-stone-700 hover:text-emerald-600 font-mono text-sm flex items-center gap-1.5 transition-colors font-medium" title="Click to copy">
+                        <button onclick="copyToClipboard('${company.email}')" class="${buttonClass} font-mono text-sm flex items-center gap-1.5 transition-colors font-medium" title="Click to copy">
                             <span>📧</span> ${company.email}
                         </button>
                     </td>
-                    <td class="py-3 px-4 text-xs font-mono text-stone-500 truncate max-w-[150px]" title="${stackStr}">${stackStr}</td>
+                    <td class="py-3 px-4 text-xs font-mono text-stone-500 truncate max-w-[150px] ${textClass}" title="${stackStr}">${stackStr}</td>
                 `;
                 fragment.appendChild(tr);
             });
@@ -467,13 +514,6 @@
             updateCharts();
         }
 
-        function resetFilters() {
-            searchInput.value = '';
-            sectorFilter.value = 'All';
-            regionFilter.value = 'All';
-            applyFilters();
-        }
-
         // --- CSV Export ---
         function exportToCSV() {
             if(currentData.length === 0) {
@@ -481,11 +521,13 @@
                 return;
             }
 
-            const headers = ["Company Name", "Contact Email", "Sector", "Region", "City", "Core Focus/Stack"];
+            const headers = ["Status", "Company Name", "Contact Email", "Sector", "Region", "City", "Core Focus/Stack"];
             const csvRows = [headers.join(",")]; 
 
             currentData.forEach(c => {
+                const status = contactedList.includes(c.email) ? "Contacted" : "Pending";
                 const row = [
+                    `"${status}"`,
                     `"${c.name}"`,
                     c.email,
                     `"${c.sector}"`,
@@ -510,7 +552,7 @@
             showToast(`✅ EXPORTED ${currentData.length} ROWS TO CSV`);
         }
 
-        // --- Clipboard Functions ---
+        // --- Smart Clipboard Functions ---
         function copyToClipboard(email) {
             navigator.clipboard.writeText(email).then(() => {
                 showToast(`Copied: ${email}`);
@@ -519,16 +561,26 @@
             });
         }
 
+        // This function now IGNORES checked (contacted) emails!
         function copyAllVisibleEmails() {
             if(currentData.length === 0) {
-                showToast("No emails to copy", true);
+                showToast("No emails found based on current filters.", true);
                 return;
             }
-            const emails = currentData.map(c => c.email).join(', ');
+            
+            // Filter out the emails that have already been checked off
+            const uncontactedData = currentData.filter(c => !contactedList.includes(c.email));
+            
+            if (uncontactedData.length === 0) {
+                showToast("All visible emails are already marked as done!", true);
+                return;
+            }
+
+            const emails = uncontactedData.map(c => c.email).join(', ');
             navigator.clipboard.writeText(emails).then(() => {
-                showToast(`✅ COPIED ${currentData.length} EMAILS. PASTE INTO BCC.`);
+                showToast(`✅ COPIED ${uncontactedData.length} UNCONTACTED EMAILS. (Ignored checked items)`);
             }).catch(err => {
-                fallbackCopy(emails, `COPIED ${currentData.length} EMAILS!`);
+                fallbackCopy(emails, `COPIED ${uncontactedData.length} UNCONTACTED EMAILS!`);
             });
         }
 
@@ -555,7 +607,7 @@
             setTimeout(() => {
                 toast.classList.add('translate-y-10', 'opacity-0');
                 setTimeout(() => toast.remove(), 200);
-            }, 3000);
+            }, 3500); // slightly longer toast for readability
         }
 
         // --- Data Visualization (Chart.js) ---
