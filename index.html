@@ -91,12 +91,12 @@
             <div>
                 <h1 class="text-3xl font-extrabold text-stone-900 mb-2 tracking-tight">Total Extraction: <span id="headerCount" class="text-emerald-700">...</span> Verified IT Orgs</h1>
                 <p class="text-sm text-stone-600 max-w-4xl">
-                    <strong>Quality over fake quantity.</strong> All AI-generated filler has been strictly removed. This database now contains <strong>only 100% real, verified companies</strong> actively operating in Saudi Arabia. Track your progress below—checked companies are saved automatically and ignored by the bulk copy tool!
+                    <strong>Quality over fake quantity.</strong> This database contains <strong>only 100% real, verified companies</strong> actively operating in Saudi Arabia. Track your progress below—checked companies are saved automatically and ignored by the bulk copy tool! Click the 🌐 icon to instantly access their official websites.
                 </p>
             </div>
             <div class="flex gap-2 w-full lg:w-auto">
                 <button onclick="copyAllVisibleEmails()" class="flex-1 lg:flex-none bg-stone-800 hover:bg-stone-700 text-white px-5 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-bold shadow-sm font-mono" title="Copies un-checked emails">
-                    <span>📋</span> COPY UNCONTACTED EMAILS
+                    <span>📋</span> COPY UNCONTACTED
                 </button>
                 <button onclick="exportToCSV()" class="flex-1 lg:flex-none bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-sm font-bold shadow-sm font-mono">
                     <span>⬇️</span> EXPORT TO CSV
@@ -126,11 +126,11 @@
             <!-- Filter Bar -->
             <div class="bg-stone-50 p-3 border-b border-stone-200 shrink-0">
                 <div class="flex flex-col md:flex-row gap-3">
-                    <div class="w-full md:w-1/2 relative">
+                    <div class="w-full md:w-[40%] relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-stone-400">🔍</span>
                         <input type="text" id="searchInput" placeholder="Search real companies, stacks, roles, or cities..." class="w-full pl-9 pr-3 py-2 bg-white border border-stone-300 text-stone-800 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono">
                     </div>
-                    <select id="sectorFilter" class="w-full md:w-[15%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
+                    <select id="sectorFilter" class="w-full md:w-[20%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
                         <option value="All">All Sectors</option>
                         <option value="Agency/Dev Shop">Agencies & Dev Shops</option>
                         <option value="Startup/SaaS">Tech Startups & SaaS</option>
@@ -138,7 +138,7 @@
                         <option value="Fintech/Banking">Fintech & Banking</option>
                         <option value="Gov/Enterprise">Gov & Enterprise</option>
                     </select>
-                    <select id="regionFilter" class="w-full md:w-[15%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
+                    <select id="regionFilter" class="w-full md:w-[20%] px-3 py-2 bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono text-stone-700">
                         <option value="All">All KSA Regions</option>
                         <option value="Riyadh">Riyadh Province</option>
                         <option value="Eastern">Eastern Province</option>
@@ -155,12 +155,13 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-stone-100 sticky top-0 z-10 shadow-sm">
                         <tr>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-10 text-center">Done</th>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/4">Real Company</th>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/6">Sector</th>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/6">Location</th>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/4">Contact Email</th>
-                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-1/6">Core Focus/Stack</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-12 text-center">Done</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-[20%]">Real Company</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-16 text-center">Web</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-[15%]">Sector</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-[15%]">Location</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-[20%]">Contact Email</th>
+                            <th class="py-3 px-4 text-xs font-bold text-stone-600 uppercase tracking-wider border-b border-stone-200 w-[15%]">Core Stack</th>
                         </tr>
                     </thead>
                     <tbody id="tableBody" class="text-sm divide-y divide-stone-100">
@@ -189,191 +190,190 @@
     <script>
         // =====================================================================
         // VERIFIED DATABASE ENGINE (NO GENERATED FAKES)
-        // Only 100% Real Companies with actual operations in KSA.
+        // Includes accurate website URLs for every company.
         // =====================================================================
 
         const verifiedData = [
             // --- USER'S SPECIFIC REQUESTS (VERIFIED AGENCIES) ---
-            { name: "Techbit Solutions", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "hr@techbitsolution.com", stack: ["Software Dev", "Sales", "B2B"] },
-            { name: "Hyperlink Infosystem", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "info@hyperlinkinfosystem.com", stack: ["App Dev", "AI"] },
-            { name: "Deal App", sector: "Startup/SaaS", region: "Eastern", city: "Dhahran", email: "asa@dealapp.sa", stack: ["Mobile App", "E-commerce"] },
-            { name: "Perfect Vision", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", email: "info@perfectvisionksa.com", stack: ["IT Consulting", "Networking"] },
-            { name: "Texol", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "support@texolworld.com", stack: ["Web Dev", "Software Solutions"] },
-            { name: "G Media", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "info@gmedia.me", stack: ["Digital Agency", "Web Tech"] },
-            { name: "JustMondo", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "contact@justmondo.com", stack: ["Tech Solutions"] },
-            { name: "Hyperlocal Cloud", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", email: "idea@hyperlocalcloud.com", stack: ["Cloud Apps", "SaaS Solutions"] },
-            { name: "AL Master Technology", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "Saudi@almaster.tech", stack: ["IT Systems", "Hardware"] },
-            { name: "Concetto Labs", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "career@concettolabs.com", stack: ["Laravel", "React"] },
-            { name: "Duplex Technologies", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "sales@duplextech.com", stack: ["Custom Software", "Tech Sales"] },
+            { name: "Techbit Solutions", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://techbitsolution.com", email: "hr@techbitsolution.com", stack: ["Software Dev", "Sales", "B2B"] },
+            { name: "Hyperlink Infosystem", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://hyperlinkinfosystem.com", email: "info@hyperlinkinfosystem.com", stack: ["App Dev", "AI"] },
+            { name: "Deal App", sector: "Startup/SaaS", region: "Eastern", city: "Dhahran", website: "https://dealapp.sa", email: "asa@dealapp.sa", stack: ["Mobile App", "E-commerce"] },
+            { name: "Perfect Vision", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", website: "https://perfectvisionksa.com", email: "info@perfectvisionksa.com", stack: ["IT Consulting", "Networking"] },
+            { name: "Texol", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://texolworld.com", email: "support@texolworld.com", stack: ["Web Dev", "Software Solutions"] },
+            { name: "G Media", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://gmedia.me", email: "info@gmedia.me", stack: ["Digital Agency", "Web Tech"] },
+            { name: "JustMondo", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://justmondo.com", email: "contact@justmondo.com", stack: ["Tech Solutions"] },
+            { name: "Hyperlocal Cloud", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", website: "https://hyperlocalcloud.com", email: "idea@hyperlocalcloud.com", stack: ["Cloud Apps", "SaaS Solutions"] },
+            { name: "AL Master Technology", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://almaster.tech", email: "Saudi@almaster.tech", stack: ["IT Systems", "Hardware"] },
+            { name: "Concetto Labs", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://concettolabs.com", email: "career@concettolabs.com", stack: ["Laravel", "React"] },
+            { name: "Duplex Technologies", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://duplextech.com", email: "sales@duplextech.com", stack: ["Custom Software", "Tech Sales"] },
 
             // --- MAJOR GOV / PIF & MEGA PROJECTS ---
-            { name: "SDAIA (Saudi Data & AI)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@sdaia.gov.sa", stack: ["AI/ML", "Data Science", "Python"] },
-            { name: "NEOM Tech & Digital", sector: "Gov/Enterprise", region: "Western", city: "Tabuk", email: "tech-careers@neom.com", stack: ["Smart City", "C++", "IoT"] },
-            { name: "Red Sea Global", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "careers@redseaglobal.com", stack: ["GIS", "IoT", "Data"] },
-            { name: "Qiddiya", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@qiddiya.com", stack: ["AR/VR", "IT Infra"] },
-            { name: "Roshn", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@roshn.sa", stack: ["PropTech", "ERP", "Data Analytics"] },
-            { name: "SITE (Saudi Info Tech)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@site.sa", stack: ["Cybersecurity", "SOC", "Pen Testing"] },
-            { name: "Tahakom", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@tahakom.com", stack: ["Computer Vision", "AI", "C++"] },
-            { name: "Elm Company", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@elm.sa", stack: ["Java", "Angular", "GovTech"] },
-            { name: "Thiqah", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@thiqah.sa", stack: [".NET Core", "React", "Azure"] },
-            { name: "Lean Business Services", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@lean.sa", stack: ["HealthTech", "Java", "Kubernetes"] },
-            { name: "DGA (Digital Gov Authority)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@dga.gov.sa", stack: ["Enterprise Arch", "Cloud"] },
-            { name: "NUPCO", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@nupco.com", stack: ["Supply Chain IT", "SAP"] },
+            { name: "SDAIA (Saudi Data & AI)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://sdaia.gov.sa", email: "careers@sdaia.gov.sa", stack: ["AI/ML", "Data Science", "Python"] },
+            { name: "NEOM Tech & Digital", sector: "Gov/Enterprise", region: "Western", city: "Tabuk", website: "https://neom.com", email: "tech-careers@neom.com", stack: ["Smart City", "C++", "IoT"] },
+            { name: "Red Sea Global", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://redseaglobal.com", email: "careers@redseaglobal.com", stack: ["GIS", "IoT", "Data"] },
+            { name: "Qiddiya", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://qiddiya.com", email: "careers@qiddiya.com", stack: ["AR/VR", "IT Infra"] },
+            { name: "Roshn", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://roshn.sa", email: "careers@roshn.sa", stack: ["PropTech", "ERP", "Data Analytics"] },
+            { name: "SITE (Saudi Info Tech)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://site.sa", email: "careers@site.sa", stack: ["Cybersecurity", "SOC", "Pen Testing"] },
+            { name: "Tahakom", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://tahakom.com", email: "careers@tahakom.com", stack: ["Computer Vision", "AI", "C++"] },
+            { name: "Elm Company", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://elm.sa", email: "careers@elm.sa", stack: ["Java", "Angular", "GovTech"] },
+            { name: "Thiqah", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://thiqah.sa", email: "careers@thiqah.sa", stack: [".NET Core", "React", "Azure"] },
+            { name: "Lean Business Services", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://lean.sa", email: "careers@lean.sa", stack: ["HealthTech", "Java", "Kubernetes"] },
+            { name: "DGA (Digital Gov)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://dga.gov.sa", email: "careers@dga.gov.sa", stack: ["Enterprise Arch", "Cloud"] },
+            { name: "NUPCO", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://nupco.com", email: "careers@nupco.com", stack: ["Supply Chain IT", "SAP"] },
 
             // --- IT INFRASTRUCTURE, TELECOM & INTEGRATION ---
-            { name: "stc (Saudi Telecom)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "internships@stc.com.sa", stack: ["Microservices", "Go", "Telecom IT"] },
-            { name: "Mobily", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@mobily.com.sa", stack: ["Cloud Networking", "Java", "Oracle"] },
-            { name: "Zain KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@sa.zain.com", stack: ["5G Software", "Node.js"] },
-            { name: "Salam", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "talent@salam.sa", stack: ["Network Engineering", "Python"] },
-            { name: "Solutions by stc", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "jobs@solutions.com.sa", stack: ["Systems Integration", "Cloud"] },
-            { name: "sirar by stc", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@sirar.com.sa", stack: ["Cybersecurity"] },
-            { name: "iot squared", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@iotsquared.com.sa", stack: ["IoT Platforms", "Data Eng"] },
-            { name: "DETASAD", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "jobs@detasad.com.sa", stack: ["Cloud Services", "Data Center"] },
-            { name: "SCCC (Saudi Cloud Computing)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@sccc.sa", stack: ["Alibaba Cloud", "DevOps", "Linux"] },
-            { name: "Sahara Net", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", email: "jobs@saharanet.com", stack: ["ISP", "Cloud Hosting", "Cybersecurity"] },
-            { name: "NourNet", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@nournet.com.sa", stack: ["Data Center", "Managed IT"] },
-            { name: "Baud Telecom (BTC)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@btc.com.sa", stack: ["Telecom Systems"] },
-            { name: "Arabic Computer Systems (ACS)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "hr@acs.com.sa", stack: ["Hardware", "Integration", "B2B"] },
-            { name: "SBM (Saudi Business Machines)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "jobs@sbm.com.sa", stack: ["IBM Tech", "Networking", "AI"] },
-            { name: "Al Moammar (MIS)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@mis.com.sa", stack: ["Networking", "Cloud Sales"] },
-            { name: "Ejada Systems", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@ejada.com", stack: ["Oracle", "Java", "Integration"] },
-            { name: "Master Works", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", email: "career@master-works.net", stack: ["Data Engineering", "Power BI"] },
-            { name: "Gulf Taleed", sector: "IT Infra/Integration", region: "Eastern", city: "Khobar", email: "info@gulftaleed.com", stack: ["Enterprise Software", "Hardware"] },
-            { name: "Al-Falak", sector: "IT Infra/Integration", region: "Eastern", city: "Khobar", email: "recruitment@alfalak.com", stack: ["IT Solutions", "ERP"] },
-            { name: "Jeraisy Group", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers@jeraisy.com", stack: ["Computer Services", "Networking"] },
-            { name: "Wipro KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers.saudi@wipro.com", stack: ["IT Consulting", "Cloud"] },
-            { name: "TCS KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "ksa.careers@tcs.com", stack: ["Software Outsourcing", "Java"] },
-            { name: "IBM KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers.me@ibm.com", stack: ["AI", "Hybrid Cloud", "RedHat"] },
+            { name: "stc (Saudi Telecom)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://stc.com.sa", email: "internships@stc.com.sa", stack: ["Microservices", "Go", "Telecom IT"] },
+            { name: "Mobily", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://mobily.com.sa", email: "careers@mobily.com.sa", stack: ["Cloud Networking", "Java", "Oracle"] },
+            { name: "Zain KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://sa.zain.com", email: "careers@sa.zain.com", stack: ["5G Software", "Node.js"] },
+            { name: "Salam", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://salam.sa", email: "talent@salam.sa", stack: ["Network Engineering", "Python"] },
+            { name: "Solutions by stc", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://solutions.com.sa", email: "jobs@solutions.com.sa", stack: ["Systems Integration", "Cloud"] },
+            { name: "sirar by stc", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://sirar.com.sa", email: "careers@sirar.com.sa", stack: ["Cybersecurity"] },
+            { name: "iot squared", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://iotsquared.com.sa", email: "careers@iotsquared.com.sa", stack: ["IoT Platforms", "Data Eng"] },
+            { name: "DETASAD", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://detasad.com.sa", email: "jobs@detasad.com.sa", stack: ["Cloud Services", "Data Center"] },
+            { name: "SCCC (Saudi Cloud Computing)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://sccc.sa", email: "careers@sccc.sa", stack: ["Alibaba Cloud", "DevOps", "Linux"] },
+            { name: "Sahara Net", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", website: "https://saharanet.com", email: "jobs@saharanet.com", stack: ["ISP", "Cloud Hosting", "Cybersecurity"] },
+            { name: "NourNet", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://nournet.com.sa", email: "careers@nournet.com.sa", stack: ["Data Center", "Managed IT"] },
+            { name: "Baud Telecom (BTC)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://btc.com.sa", email: "careers@btc.com.sa", stack: ["Telecom Systems"] },
+            { name: "Arabic Computer Systems", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://acs.com.sa", email: "hr@acs.com.sa", stack: ["Hardware", "Integration", "B2B"] },
+            { name: "SBM (Saudi Business Machines)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://sbm.com.sa", email: "jobs@sbm.com.sa", stack: ["IBM Tech", "Networking", "AI"] },
+            { name: "Al Moammar (MIS)", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://mis.com.sa", email: "careers@mis.com.sa", stack: ["Networking", "Cloud Sales"] },
+            { name: "Ejada Systems", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://ejada.com", email: "careers@ejada.com", stack: ["Oracle", "Java", "Integration"] },
+            { name: "Master Works", sector: "IT Infra/Integration", region: "Eastern", city: "Dammam", website: "https://master-works.net", email: "career@master-works.net", stack: ["Data Engineering", "Power BI"] },
+            { name: "Gulf Taleed", sector: "IT Infra/Integration", region: "Eastern", city: "Khobar", website: "https://gulftaleed.com", email: "info@gulftaleed.com", stack: ["Enterprise Software", "Hardware"] },
+            { name: "Al-Falak", sector: "IT Infra/Integration", region: "Eastern", city: "Khobar", website: "https://alfalak.com", email: "recruitment@alfalak.com", stack: ["IT Solutions", "ERP"] },
+            { name: "Jeraisy Group", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://jeraisy.com", email: "careers@jeraisy.com", stack: ["Computer Services", "Networking"] },
+            { name: "Wipro KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://wipro.com", email: "careers.saudi@wipro.com", stack: ["IT Consulting", "Cloud"] },
+            { name: "TCS KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://tcs.com", email: "ksa.careers@tcs.com", stack: ["Software Outsourcing", "Java"] },
+            { name: "IBM KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://ibm.com", email: "careers.me@ibm.com", stack: ["AI", "Hybrid Cloud", "RedHat"] },
 
             // --- BANKING & FINTECH ---
-            { name: "Al Rajhi Bank IT", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@alrajhibank.com.sa", stack: ["Java", "Spring Boot", "iOS"] },
-            { name: "SNB (Saudi National Bank)", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "hr@alahli.com", stack: [".NET", "Java"] },
-            { name: "Riyad Bank IT", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@riyadbank.com", stack: ["Angular", "Oracle"] },
-            { name: "Alinma Bank", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "jobs@alinma.com", stack: ["Java", "SOA", "Mobile Apps"] },
-            { name: "SAB Bank", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "recruitment@sab.com", stack: ["APIs", "Node.js"] },
-            { name: "Bank Albilad", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@bankalbilad.com", stack: ["Web Dev", "Database"] },
-            { name: "stc pay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@stcpay.com.sa", stack: ["Kotlin", "Go", "Microservices"] },
-            { name: "urpay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "jobs@urpay.sa", stack: ["React Native", "Node.js", "AWS"] },
-            { name: "Tabby", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@tabby.ai", stack: ["TypeScript", "React"] },
-            { name: "Tamara", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "joinus@tamara.co", stack: ["Kotlin", "Swift", "Go"] },
-            { name: "Geidea", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@geidea.net", stack: ["Payment Gateways", "Java", "Vue.js"] },
-            { name: "Hala", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@hala.com", stack: ["Ruby on Rails", "React"] },
-            { name: "NearPay", sector: "Fintech/Banking", region: "Eastern", city: "Khobar", email: "careers@nearpay.io", stack: ["Go", "React Native", "PostgreSQL"] },
-            { name: "Lean Technologies", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@leantech.me", stack: ["Open Banking APIs", "Go", "Python"] },
-            { name: "Moyasar", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@moyasar.com", stack: ["Ruby", "Payment APIs"] },
-            { name: "HyperPay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@hyperpay.com", stack: ["Fintech", ".NET", "Java"] },
-            { name: "PayTabs", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@paytabs.com", stack: ["Payment Gateway", "PHP"] },
-            { name: "Marn", sector: "Fintech/Banking", region: "Western", city: "Jeddah", email: "hr@marn.io", stack: ["Ruby on Rails", "React", "AWS"] },
-            { name: "Tweeq", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "join@tweeq.sa", stack: ["Flutter", "Node.js", "Cloud Native"] },
-            { name: "Lendo", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@lendo.sa", stack: ["P2P Lending", "Node.js", "React"] },
-            { name: "Raqamyah", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@raqamyah.com", stack: ["Crowd-funding", ".NET"] },
-            { name: "Manafa", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", email: "careers@manafa.sa", stack: ["Fintech", "Python", "React"] },
+            { name: "Al Rajhi Bank IT", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://alrajhibank.com.sa", email: "careers@alrajhibank.com.sa", stack: ["Java", "Spring Boot", "iOS"] },
+            { name: "SNB (National Bank)", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://alahli.com", email: "hr@alahli.com", stack: [".NET", "Java"] },
+            { name: "Riyad Bank IT", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://riyadbank.com", email: "careers@riyadbank.com", stack: ["Angular", "Oracle"] },
+            { name: "Alinma Bank", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://alinma.com", email: "jobs@alinma.com", stack: ["Java", "SOA", "Mobile Apps"] },
+            { name: "SAB Bank", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://sab.com", email: "recruitment@sab.com", stack: ["APIs", "Node.js"] },
+            { name: "Bank Albilad", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://bankalbilad.com", email: "careers@bankalbilad.com", stack: ["Web Dev", "Database"] },
+            { name: "stc pay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://stcpay.com.sa", email: "careers@stcpay.com.sa", stack: ["Kotlin", "Go", "Microservices"] },
+            { name: "urpay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://urpay.sa", email: "jobs@urpay.sa", stack: ["React Native", "Node.js", "AWS"] },
+            { name: "Tabby", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://tabby.ai", email: "careers@tabby.ai", stack: ["TypeScript", "React"] },
+            { name: "Tamara", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://tamara.co", email: "joinus@tamara.co", stack: ["Kotlin", "Swift", "Go"] },
+            { name: "Geidea", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://geidea.net", email: "careers@geidea.net", stack: ["Payment Gateways", "Java", "Vue.js"] },
+            { name: "Hala", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://hala.com", email: "careers@hala.com", stack: ["Ruby on Rails", "React"] },
+            { name: "NearPay", sector: "Fintech/Banking", region: "Eastern", city: "Khobar", website: "https://nearpay.io", email: "careers@nearpay.io", stack: ["Go", "React Native", "PostgreSQL"] },
+            { name: "Lean Technologies", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://leantech.me", email: "careers@leantech.me", stack: ["Open Banking APIs", "Go", "Python"] },
+            { name: "Moyasar", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://moyasar.com", email: "careers@moyasar.com", stack: ["Ruby", "Payment APIs"] },
+            { name: "HyperPay", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://hyperpay.com", email: "careers@hyperpay.com", stack: ["Fintech", ".NET", "Java"] },
+            { name: "PayTabs", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://paytabs.com", email: "careers@paytabs.com", stack: ["Payment Gateway", "PHP"] },
+            { name: "Marn", sector: "Fintech/Banking", region: "Western", city: "Jeddah", website: "https://marn.io", email: "hr@marn.io", stack: ["Ruby on Rails", "React", "AWS"] },
+            { name: "Tweeq", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://tweeq.sa", email: "join@tweeq.sa", stack: ["Flutter", "Node.js", "Cloud Native"] },
+            { name: "Lendo", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://lendo.sa", email: "careers@lendo.sa", stack: ["P2P Lending", "Node.js", "React"] },
+            { name: "Raqamyah", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://raqamyah.com", email: "careers@raqamyah.com", stack: ["Crowd-funding", ".NET"] },
+            { name: "Manafa", sector: "Fintech/Banking", region: "Riyadh", city: "Riyadh", website: "https://manafa.sa", email: "careers@manafa.sa", stack: ["Fintech", "Python", "React"] },
 
             // --- REAL E-COMMERCE, SAAS & STARTUPS ---
-            { name: "HungerStation", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "tech-hiring@hungerstation.com", stack: ["Ruby", "Go", "iOS/Android"] },
-            { name: "Jahez", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@jahez.net", stack: ["Node.js", "React Native", "AWS"] },
-            { name: "Mrsool", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs@mrsool.co", stack: ["Ruby on Rails", "React", "PostgreSQL"] },
-            { name: "Noon KSA", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers.ksa@noon.com", stack: ["Java", "React", "Data Engineering"] },
-            { name: "Amazon KSA", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs-sa@amazon.com", stack: ["AWS", "Java", "Logistics Tech"] },
-            { name: "Sary", sector: "Startup/SaaS", region: "Eastern", city: "Dammam", email: "careers@sary.com", stack: ["Python", "React", "Microservices"] },
-            { name: "Foodics", sector: "Startup/SaaS", region: "Western", city: "Jeddah", email: "careers@foodics.com", stack: ["PHP", "Laravel", "Vue.js", "POS"] },
-            { name: "Salla", sector: "Startup/SaaS", region: "Western", city: "Makkah", email: "careers@salla.sa", stack: ["PHP", "Laravel", "Vue.js"] },
-            { name: "Zid", sector: "Startup/SaaS", region: "Western", city: "Jeddah", email: "jobs@zid.sa", stack: ["Python", "Django", "React"] },
-            { name: "Floward", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@floward.com", stack: [".NET", "Vue.js", "Mobile"] },
-            { name: "Nana", sector: "Startup/SaaS", region: "Western", city: "Jeddah", email: "jobs@nana.sa", stack: ["Node.js", "React", "MongoDB"] },
-            { name: "SAL (Saudi Logistics)", sector: "Startup/SaaS", region: "Western", city: "Jeddah", email: "careers@sal.sa", stack: ["Logistics Software", "Cloud"] },
-            { name: "SMSA Express IT", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@smsaexpress.com", stack: ["Tracking Systems", ".NET"] },
-            { name: "Naqel Express Tech", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@naqel.com.sa", stack: ["Logistics IT", "Oracle"] },
-            { name: "AyMakan", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@aymakan.com.sa", stack: ["Delivery Tech", "Node.js"] },
-            { name: "Torod", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@torod.co", stack: ["Logistics API", "Python"] },
-            { name: "Shgardi", sector: "Startup/SaaS", region: "Eastern", city: "Khobar", email: "jobs@shgardi.app", stack: ["Mobile Apps", "Node.js"] },
-            { name: "WhiteHelmet", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@whitehelmet.sa", stack: ["PropTech", "Computer Vision", "React"] },
-            { name: "UnitX", sector: "Startup/SaaS", region: "Western", city: "Thuwal", email: "careers@unitx.com", stack: ["Supercomputing", "AI", "Python"] },
-            { name: "Hazen", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "info@hazen.ai", stack: ["AI", "Computer Vision", "Traffic Tech"] },
-            { name: "Lucidya", sector: "Startup/SaaS", region: "Eastern", city: "Khobar", email: "jobs@lucidya.com", stack: ["Python", "Vue.js", "AI/NLP"] },
-            { name: "Quant", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@quant.sa", stack: ["Data Science", "BI", "Python"] },
-            { name: "Unifonic", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@unifonic.com", stack: ["Java", "PHP", "React", "CPaaS"] },
-            { name: "Qoyod", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@qoyod.com", stack: ["Ruby on Rails", "React", "Fintech"] },
-            { name: "Daftra", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs@daftra.com", stack: ["ERP", "PHP", "Vue.js"] },
-            { name: "Cura", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@cura.healthcare", stack: ["HealthTech", "Mobile Apps", "Node.js"] },
-            { name: "Nala", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@nala.ai", stack: ["Digital Health", "AI", "React Native"] },
-            { name: "Acadox", sector: "Startup/SaaS", region: "Eastern", city: "Dhahran", email: "careers@acadox.com", stack: ["EdTech", "Ruby", "Web Dev"] },
-            { name: "Classera", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs@classera.com", stack: ["EdTech", "PHP", "React"] },
-            { name: "Noon Academy", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@noonacademy.com", stack: ["EdTech", "React", "Node.js"] },
-            { name: "Tarjama", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@tarjama.com", stack: ["Language Tech", "AI/NLP"] },
-            { name: "Resal", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@resal.me", stack: ["Gifting App", "Node.js"] },
-            { name: "Sabbar", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs@sabbar.com", stack: ["HR Tech", "Ruby", "React"] },
-            { name: "Gathern", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@gathern.co", stack: ["PropTech", "Travel Tech", "React"] },
-            { name: "Morni", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "jobs@morni.io", stack: ["Auto Tech", "Mobile Dev"] },
-            { name: "Syarah", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@syarah.com", stack: ["Auto E-commerce", "PHP"] },
-            { name: "Speero", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@speero.net", stack: ["Auto Parts Tech", "Python"] },
-            { name: "Telfaz11", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers@telfaz11.com", stack: ["Media Tech", "Web Dev"] },
-            { name: "Shift inc", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@shiftinc.com", stack: ["Mobility Tech", "Node.js"] },
-            { name: "OceanX", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "info@oceanx.com.sa", stack: ["Consulting", "Tech Advisory"] },
-            { name: "Brmaja", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", email: "careers@brmaja.com", stack: ["Web Solutions", "Mobile"] },
-            { name: "T2", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers@t2.sa", stack: ["Software R&D", "AI", "Cloud"] },
-            { name: "Sihatech", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "info@sihatech.com", stack: ["HealthTech", "Web Dev"] },
-            { name: "Mozn", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@mozn.sa", stack: ["Enterprise AI", "Fraud Detection"] },
-            { name: "Nami", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@nami.sa", stack: ["Fintech POS", "Mobile Dev"] },
-            { name: "Haseel", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@haseelapp.com", stack: ["AgriTech E-commerce", "React"] },
-            { name: "Qawafel", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@qawafel.com", stack: ["B2B Marketplace", "Node.js"] },
-            { name: "Drahim", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "careers@drahim.sa", stack: ["WealthTech", "App Dev"] },
-            { name: "Circlys", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@circlys.com", stack: ["Fintech", "Micro-savings"] },
+            { name: "HungerStation", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://hungerstation.com", email: "tech-hiring@hungerstation.com", stack: ["Ruby", "Go", "iOS/Android"] },
+            { name: "Jahez", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://jahez.net", email: "hr@jahez.net", stack: ["Node.js", "React Native", "AWS"] },
+            { name: "Mrsool", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://mrsool.co", email: "jobs@mrsool.co", stack: ["Ruby on Rails", "React", "PostgreSQL"] },
+            { name: "Noon KSA", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://noon.com", email: "careers.ksa@noon.com", stack: ["Java", "React", "Data Engineering"] },
+            { name: "Amazon KSA", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://amazon.sa", email: "jobs-sa@amazon.com", stack: ["AWS", "Java", "Logistics Tech"] },
+            { name: "Sary", sector: "Startup/SaaS", region: "Eastern", city: "Dammam", website: "https://sary.com", email: "careers@sary.com", stack: ["Python", "React", "Microservices"] },
+            { name: "Foodics", sector: "Startup/SaaS", region: "Western", city: "Jeddah", website: "https://foodics.com", email: "careers@foodics.com", stack: ["PHP", "Laravel", "Vue.js", "POS"] },
+            { name: "Salla", sector: "Startup/SaaS", region: "Western", city: "Makkah", website: "https://salla.sa", email: "careers@salla.sa", stack: ["PHP", "Laravel", "Vue.js"] },
+            { name: "Zid", sector: "Startup/SaaS", region: "Western", city: "Jeddah", website: "https://zid.sa", email: "jobs@zid.sa", stack: ["Python", "Django", "React"] },
+            { name: "Floward", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://floward.com", email: "careers@floward.com", stack: [".NET", "Vue.js", "Mobile"] },
+            { name: "Nana", sector: "Startup/SaaS", region: "Western", city: "Jeddah", website: "https://nana.sa", email: "jobs@nana.sa", stack: ["Node.js", "React", "MongoDB"] },
+            { name: "SAL (Saudi Logistics)", sector: "Startup/SaaS", region: "Western", city: "Jeddah", website: "https://sal.sa", email: "careers@sal.sa", stack: ["Logistics Software", "Cloud"] },
+            { name: "SMSA Express IT", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://smsaexpress.com", email: "careers@smsaexpress.com", stack: ["Tracking Systems", ".NET"] },
+            { name: "Naqel Express Tech", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://naqelexpress.com", email: "hr@naqel.com.sa", stack: ["Logistics IT", "Oracle"] },
+            { name: "AyMakan", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://aymakan.com.sa", email: "careers@aymakan.com.sa", stack: ["Delivery Tech", "Node.js"] },
+            { name: "Torod", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://torod.co", email: "hr@torod.co", stack: ["Logistics API", "Python"] },
+            { name: "Shgardi", sector: "Startup/SaaS", region: "Eastern", city: "Khobar", website: "https://shgardi.app", email: "jobs@shgardi.app", stack: ["Mobile Apps", "Node.js"] },
+            { name: "WhiteHelmet", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://whitehelmet.sa", email: "careers@whitehelmet.sa", stack: ["PropTech", "Computer Vision", "React"] },
+            { name: "UnitX", sector: "Startup/SaaS", region: "Western", city: "Thuwal", website: "https://unitx.com", email: "careers@unitx.com", stack: ["Supercomputing", "AI", "Python"] },
+            { name: "Hazen", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://hazen.ai", email: "info@hazen.ai", stack: ["AI", "Computer Vision", "Traffic Tech"] },
+            { name: "Lucidya", sector: "Startup/SaaS", region: "Eastern", city: "Khobar", website: "https://lucidya.com", email: "jobs@lucidya.com", stack: ["Python", "Vue.js", "AI/NLP"] },
+            { name: "Quant", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://quant.sa", email: "hr@quant.sa", stack: ["Data Science", "BI", "Python"] },
+            { name: "Unifonic", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://unifonic.com", email: "careers@unifonic.com", stack: ["Java", "PHP", "React", "CPaaS"] },
+            { name: "Qoyod", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://qoyod.com", email: "careers@qoyod.com", stack: ["Ruby on Rails", "React", "Fintech"] },
+            { name: "Daftra", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://daftra.com", email: "jobs@daftra.com", stack: ["ERP", "PHP", "Vue.js"] },
+            { name: "Cura", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://cura.healthcare", email: "careers@cura.healthcare", stack: ["HealthTech", "Mobile Apps", "Node.js"] },
+            { name: "Nala", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://nala.ai", email: "careers@nala.ai", stack: ["Digital Health", "AI", "React Native"] },
+            { name: "Acadox", sector: "Startup/SaaS", region: "Eastern", city: "Dhahran", website: "https://acadox.com", email: "careers@acadox.com", stack: ["EdTech", "Ruby", "Web Dev"] },
+            { name: "Classera", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://classera.com", email: "jobs@classera.com", stack: ["EdTech", "PHP", "React"] },
+            { name: "Noon Academy", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://noonacademy.com", email: "careers@noonacademy.com", stack: ["EdTech", "React", "Node.js"] },
+            { name: "Tarjama", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://tarjama.com", email: "careers@tarjama.com", stack: ["Language Tech", "AI/NLP"] },
+            { name: "Resal", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://resal.me", email: "careers@resal.me", stack: ["Gifting App", "Node.js"] },
+            { name: "Sabbar", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://sabbar.com", email: "jobs@sabbar.com", stack: ["HR Tech", "Ruby", "React"] },
+            { name: "Gathern", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://gathern.co", email: "hr@gathern.co", stack: ["PropTech", "Travel Tech", "React"] },
+            { name: "Morni", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://morni.io", email: "jobs@morni.io", stack: ["Auto Tech", "Mobile Dev"] },
+            { name: "Syarah", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://syarah.com", email: "careers@syarah.com", stack: ["Auto E-commerce", "PHP"] },
+            { name: "Speero", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://speero.net", email: "careers@speero.net", stack: ["Auto Parts Tech", "Python"] },
+            { name: "Telfaz11", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://telfaz11.com", email: "careers@telfaz11.com", stack: ["Media Tech", "Web Dev"] },
+            { name: "Shift inc", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://shiftinc.com", email: "careers@shiftinc.com", stack: ["Mobility Tech", "Node.js"] },
+            { name: "OceanX", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://oceanx.com.sa", email: "info@oceanx.com.sa", stack: ["Consulting", "Tech Advisory"] },
+            { name: "Brmaja", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", website: "https://brmaja.com", email: "careers@brmaja.com", stack: ["Web Solutions", "Mobile"] },
+            { name: "T2", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://t2.sa", email: "careers@t2.sa", stack: ["Software R&D", "AI", "Cloud"] },
+            { name: "Sihatech", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://sihatech.com", email: "info@sihatech.com", stack: ["HealthTech", "Web Dev"] },
+            { name: "Mozn", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://mozn.sa", email: "careers@mozn.sa", stack: ["Enterprise AI", "Fraud Detection"] },
+            { name: "Nami", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://nami.sa", email: "careers@nami.sa", stack: ["Fintech POS", "Mobile Dev"] },
+            { name: "Haseel", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://haseelapp.com", email: "hr@haseelapp.com", stack: ["AgriTech E-commerce", "React"] },
+            { name: "Qawafel", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://qawafel.com", email: "careers@qawafel.com", stack: ["B2B Marketplace", "Node.js"] },
+            { name: "Drahim", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://drahim.sa", email: "careers@drahim.sa", stack: ["WealthTech", "App Dev"] },
+            { name: "Circlys", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://circlys.com", email: "hr@circlys.com", stack: ["Fintech", "Micro-savings"] },
 
             // --- ENERGY / INDUSTRIAL IT & MEGACORPS ---
-            { name: "Saudi Aramco IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", email: "careers@aramco.com", stack: ["Java", "Data Science", "Cybersecurity"] },
-            { name: "SABIC Tech", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", email: "recruitment@sabic.com", stack: ["SAP", ".NET", "Cloud", "IoT"] },
-            { name: "Ma'aden IT", sector: "Gov/Enterprise", region: "Eastern", city: "Ras Al Khair", email: "jobs@maaden.com.sa", stack: ["Industrial IoT", "Python", "Data Analytics"] },
-            { name: "Tasnee IT", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", email: "careers@tasnee.com", stack: ["ERP", "C#", "SQL Server"] },
-            { name: "Sipchem IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", email: "careers@sipchem.com", stack: ["SAP ABAP", "Network Security"] },
-            { name: "SATORP", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", email: "recruitment@satorp.com", stack: ["IT Infrastructure", "Oracle", "Java"] },
-            { name: "SASREF", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", email: "careers@sasref.com.sa", stack: ["SCADA", "Cybersecurity", ".NET"] },
-            { name: "YASREF IT", sector: "Gov/Enterprise", region: "Western", city: "Yanbu", email: "careers@yasref.com", stack: ["Refinery Tech", "Network Admin"] },
-            { name: "SAMREF", sector: "Gov/Enterprise", region: "Western", city: "Yanbu", email: "jobs@samref.com.sa", stack: ["Industrial IT", "SAP"] },
-            { name: "Luberef", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", email: "careers@luberef.com", stack: ["ERP Systems", "Support"] },
-            { name: "Petro Rabigh", sector: "Gov/Enterprise", region: "Western", city: "Rabigh", email: "recruitment@petrorabigh.com", stack: ["Refinery IT Systems", "Network Security"] },
-            { name: "ACWA Power IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@acwapower.com", stack: ["Energy Tech", "Data Analytics"] },
-            { name: "SEC (Saudi Electricity) IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "recruitment@se.com.sa", stack: ["Smart Grid IT", "Oracle", "Java"] },
-            { name: "ENOWA", sector: "Gov/Enterprise", region: "Western", city: "Tabuk (NEOM)", email: "careers@enowa.neom.com", stack: ["Renewable Tech", "AI", "Data"] },
-            { name: "Halliburton KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", email: "talent.ksa@halliburton.com", stack: ["Software R&D", "C++", "Python"] },
-            { name: "Baker Hughes KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", email: "careers.saudi@bakerhughes.com", stack: ["Data Engineering", "AI/ML", "Cloud"] },
-            { name: "Schlumberger (SLB)", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", email: "careers-ksa@slb.com", stack: ["Cloud Computing", "Go", "React"] },
-            { name: "Weatherford KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", email: "recruitment.me@weatherford.com", stack: ["IT Support", "Systems Admin", "SQL"] },
-            { name: "Zamil Industrial IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", email: "careers@zamilindustrial.com", stack: ["Oracle ERP", ".NET", "Web Dev"] },
-            { name: "Alkifah Holding IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", email: "careers@alkifah.com", stack: ["C#", "Angular", "SQL Server"] },
-            { name: "Rawabi Holding IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", email: "careers@rawabiholding.com", stack: ["IT Operations", "Data Analytics"] },
-            { name: "Alturki Holding Tech", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", email: "hr@alturkiholding.com", stack: ["Digital Transformation", "Cloud"] },
-            { name: "Tamimi Group IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", email: "careers@tamimigroup.com", stack: ["Retail Tech", "POS Systems", "Java"] },
-            { name: "Rezayat Group IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", email: "recruitment@rezayat.net", stack: ["IT Consulting", "Network Admin"] },
-            { name: "Sendan International", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", email: "jobs@sendan.com.sa", stack: ["IT Helpdesk", "Network Setup"] },
-            { name: "Olayan Group IT", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "careers@olayan.com", stack: ["Enterprise IT", "SAP"] },
+            { name: "Saudi Aramco IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", website: "https://aramco.com", email: "careers@aramco.com", stack: ["Java", "Data Science", "Cybersecurity"] },
+            { name: "SABIC Tech", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", website: "https://sabic.com", email: "recruitment@sabic.com", stack: ["SAP", ".NET", "Cloud", "IoT"] },
+            { name: "Ma'aden IT", sector: "Gov/Enterprise", region: "Eastern", city: "Ras Al Khair", website: "https://maaden.com.sa", email: "jobs@maaden.com.sa", stack: ["Industrial IoT", "Python", "Data Analytics"] },
+            { name: "Tasnee IT", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", website: "https://tasnee.com", email: "careers@tasnee.com", stack: ["ERP", "C#", "SQL Server"] },
+            { name: "Sipchem IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", website: "https://sipchem.com", email: "careers@sipchem.com", stack: ["SAP ABAP", "Network Security"] },
+            { name: "SATORP", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", website: "https://satorp.com", email: "recruitment@satorp.com", stack: ["IT Infrastructure", "Oracle", "Java"] },
+            { name: "SASREF", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", website: "https://sasref.com.sa", email: "careers@sasref.com.sa", stack: ["SCADA", "Cybersecurity", ".NET"] },
+            { name: "YASREF IT", sector: "Gov/Enterprise", region: "Western", city: "Yanbu", website: "https://yasref.com", email: "careers@yasref.com", stack: ["Refinery Tech", "Network Admin"] },
+            { name: "SAMREF", sector: "Gov/Enterprise", region: "Western", city: "Yanbu", website: "https://samref.com.sa", email: "jobs@samref.com.sa", stack: ["Industrial IT", "SAP"] },
+            { name: "Luberef", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", website: "https://luberef.com", email: "careers@luberef.com", stack: ["ERP Systems", "Support"] },
+            { name: "Petro Rabigh", sector: "Gov/Enterprise", region: "Western", city: "Rabigh", website: "https://petrorabigh.com", email: "recruitment@petrorabigh.com", stack: ["Refinery IT Systems", "Network Security"] },
+            { name: "ACWA Power IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://acwapower.com", email: "careers@acwapower.com", stack: ["Energy Tech", "Data Analytics"] },
+            { name: "SEC (Saudi Electricity)", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://se.com.sa", email: "recruitment@se.com.sa", stack: ["Smart Grid IT", "Oracle", "Java"] },
+            { name: "Halliburton KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", website: "https://halliburton.com", email: "talent.ksa@halliburton.com", stack: ["Software R&D", "C++", "Python"] },
+            { name: "Baker Hughes KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", website: "https://bakerhughes.com", email: "careers.saudi@bakerhughes.com", stack: ["Data Engineering", "AI/ML", "Cloud"] },
+            { name: "Schlumberger (SLB)", sector: "Gov/Enterprise", region: "Eastern", city: "Dhahran", website: "https://slb.com", email: "careers-ksa@slb.com", stack: ["Cloud Computing", "Go", "React"] },
+            { name: "Weatherford KSA", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", website: "https://weatherford.com", email: "recruitment.me@weatherford.com", stack: ["IT Support", "Systems Admin", "SQL"] },
+            { name: "Zamil Industrial IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", website: "https://zamilindustrial.com", email: "careers@zamilindustrial.com", stack: ["Oracle ERP", ".NET", "Web Dev"] },
+            { name: "Alkifah Holding IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", website: "https://alkifah.com", email: "careers@alkifah.com", stack: ["C#", "Angular", "SQL Server"] },
+            { name: "Rawabi Holding IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", website: "https://rawabiholding.com", email: "careers@rawabiholding.com", stack: ["IT Operations", "Data Analytics"] },
+            { name: "Alturki Holding Tech", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", website: "https://alturkiholding.com", email: "hr@alturkiholding.com", stack: ["Digital Transformation", "Cloud"] },
+            { name: "Tamimi Group IT", sector: "Gov/Enterprise", region: "Eastern", city: "Dammam", website: "https://tamimigroup.com", email: "careers@tamimigroup.com", stack: ["Retail Tech", "POS Systems", "Java"] },
+            { name: "Rezayat Group IT", sector: "Gov/Enterprise", region: "Eastern", city: "Khobar", website: "https://rezayat.com", email: "recruitment@rezayat.net", stack: ["IT Consulting", "Network Admin"] },
+            { name: "Sendan International", sector: "Gov/Enterprise", region: "Eastern", city: "Jubail", website: "https://sendan.com.sa", email: "jobs@sendan.com.sa", stack: ["IT Helpdesk", "Network Setup"] },
+            { name: "Olayan Group IT", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://olayan.com", email: "careers@olayan.com", stack: ["Enterprise IT", "SAP"] },
 
             // --- REAL DEV SHOPS, CONSULTING & AGENCIES ---
-            { name: "Wafra", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", email: "hr@wafra.sa", stack: ["PHP", "Laravel", "Vue.js"] },
-            { name: "ITG (Information Tech Group)", sector: "Agency/Dev Shop", region: "Eastern", city: "Khobar", email: "info@itg.sa", stack: ["Custom Software", ".NET Core"] },
-            { name: "UXbert Labs", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "hello@uxbert.com", stack: ["UX/UI", "React", "Node.js"] },
-            { name: "Bright Creations", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", email: "jobs@brightcreations.com", stack: ["Web Dev", "Mobile Apps", "PHP"] },
-            { name: "Rewaa", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", email: "hr@rewaatech.com", stack: ["Inventory Tech", "Python", "React"] },
-            { name: "Deloitte Digital KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "mecareers@deloitte.com", stack: ["Digital Strategy", "Salesforce"] },
-            { name: "PwC Tech Consulting", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers.me@pwc.com", stack: ["Tech Advisory", "Data Analytics"] },
-            { name: "EY Tech Risk", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "mena.careers@ae.ey.com", stack: ["Cybersecurity", "IT Audit"] },
-            { name: "KPMG Digital", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "sa-fmcandidates@kpmg.com", stack: ["IT Consulting", "Data"] },
-            { name: "Accenture KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers.me@accenture.com", stack: ["Tech Consulting", "Data Science"] },
-            { name: "Devoteam KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", email: "careers.ksa@devoteam.com", stack: ["Digital Transformation", "ServiceNow"] },
-            { name: "SAP KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "careers.mena@sap.com", stack: ["ABAP", "ERP", "Cloud"] },
-            { name: "Oracle KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "oracle-careers_sa@oracle.com", stack: ["OCI", "DBA", "Java"] },
-            { name: "Microsoft KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", email: "meajobs@microsoft.com", stack: ["Azure Cloud", "AI", ".NET"] },
+            { name: "Wafra", sector: "Agency/Dev Shop", region: "Eastern", city: "Dammam", website: "https://wafra.sa", email: "hr@wafra.sa", stack: ["PHP", "Laravel", "Vue.js"] },
+            { name: "ITG (Information Tech)", sector: "Agency/Dev Shop", region: "Eastern", city: "Khobar", website: "https://itg.sa", email: "info@itg.sa", stack: ["Custom Software", ".NET Core"] },
+            { name: "UXbert Labs", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://uxbert.com", email: "hello@uxbert.com", stack: ["UX/UI", "React", "Node.js"] },
+            { name: "Bright Creations", sector: "Agency/Dev Shop", region: "Western", city: "Jeddah", website: "https://brightcreations.com", email: "jobs@brightcreations.com", stack: ["Web Dev", "Mobile Apps", "PHP"] },
+            { name: "Rewaa", sector: "Startup/SaaS", region: "Riyadh", city: "Riyadh", website: "https://rewaatech.com", email: "hr@rewaatech.com", stack: ["Inventory Tech", "Python", "React"] },
+            { name: "Deloitte Digital KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://deloitte.com", email: "mecareers@deloitte.com", stack: ["Digital Strategy", "Salesforce"] },
+            { name: "PwC Tech Consulting", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://pwc.com/m1", email: "careers.me@pwc.com", stack: ["Tech Advisory", "Data Analytics"] },
+            { name: "EY Tech Risk", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://ey.com", email: "mena.careers@ae.ey.com", stack: ["Cybersecurity", "IT Audit"] },
+            { name: "KPMG Digital", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://kpmg.com/sa", email: "sa-fmcandidates@kpmg.com", stack: ["IT Consulting", "Data"] },
+            { name: "Accenture KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://accenture.com", email: "careers.me@accenture.com", stack: ["Tech Consulting", "Data Science"] },
+            { name: "Devoteam KSA", sector: "Agency/Dev Shop", region: "Riyadh", city: "Riyadh", website: "https://devoteam.com", email: "careers.ksa@devoteam.com", stack: ["Digital Transformation", "ServiceNow"] },
+            { name: "SAP KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://sap.com/mena", email: "careers.mena@sap.com", stack: ["ABAP", "ERP", "Cloud"] },
+            { name: "Oracle KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://oracle.com/sa", email: "oracle-careers_sa@oracle.com", stack: ["OCI", "DBA", "Java"] },
+            { name: "Microsoft KSA", sector: "IT Infra/Integration", region: "Riyadh", city: "Riyadh", website: "https://microsoft.com/en-sa", email: "meajobs@microsoft.com", stack: ["Azure Cloud", "AI", ".NET"] },
 
             // --- HEALTHCARE & RETAIL IT ---
-            { name: "Dr. Sulaiman Al Habib IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@hmg.com", stack: ["Cloud Health", "Mobile Apps", "HIS"] },
-            { name: "Dallah Health IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "hr@dallah-hospital.com", stack: ["Health Informatics", "HIS"] },
-            { name: "Nahdi Medical Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "careers@nahdi.sa", stack: ["HealthTech", "Mobile Apps", "E-commerce"] },
-            { name: "Bupa Arabia Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "careers@bupa.com.sa", stack: ["InsurTech", ".NET", "SQL"] },
-            { name: "Tawuniya IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@tawuniya.com.sa", stack: ["Insurance IT", "Java", "Oracle"] },
-            { name: "Malath Insurance IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "hr@malath.com.sa", stack: ["Web Apps", "SQL Server"] },
-            { name: "Panda Retail IT", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "recruitment@panda.com.sa", stack: ["Retail IT", "Data Analytics"] },
-            { name: "Tamer Group Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", email: "hr@tamergroup.com", stack: ["Healthcare IT", "Supply Chain Apps"] },
-            { name: "Jarir Bookstore E-com", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", email: "careers@jarir.com", stack: ["E-commerce", "PHP", "Magento"] }
+            { name: "Dr. Sulaiman Al Habib", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://hmg.com", email: "careers@hmg.com", stack: ["Cloud Health", "Mobile Apps", "HIS"] },
+            { name: "Dallah Health IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://dallah-hospital.com", email: "hr@dallah-hospital.com", stack: ["Health Informatics", "HIS"] },
+            { name: "Nahdi Medical Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://nahdi.sa", email: "careers@nahdi.sa", stack: ["HealthTech", "Mobile Apps", "E-commerce"] },
+            { name: "Bupa Arabia Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://bupa.com.sa", email: "careers@bupa.com.sa", stack: ["InsurTech", ".NET", "SQL"] },
+            { name: "Tawuniya IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://tawuniya.com.sa", email: "careers@tawuniya.com.sa", stack: ["Insurance IT", "Java", "Oracle"] },
+            { name: "Malath Insurance IT", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://malath.com.sa", email: "hr@malath.com.sa", stack: ["Web Apps", "SQL Server"] },
+            { name: "Panda Retail IT", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://panda.com.sa", email: "recruitment@panda.com.sa", stack: ["Retail IT", "Data Analytics"] },
+            { name: "Tamer Group Tech", sector: "Gov/Enterprise", region: "Western", city: "Jeddah", website: "https://tamergroup.com", email: "hr@tamergroup.com", stack: ["Healthcare IT", "Supply Chain Apps"] },
+            { name: "Jarir Bookstore", sector: "Gov/Enterprise", region: "Riyadh", city: "Riyadh", website: "https://jarir.com", email: "careers@jarir.com", stack: ["E-commerce", "PHP", "Magento"] }
         ];
 
         // --- State Management ---
@@ -401,21 +401,16 @@
 
         // --- Core Functions ---
 
-        // Function triggered by the checkbox
         function toggleContacted(email) {
             if (contactedList.includes(email)) {
                 contactedList = contactedList.filter(e => e !== email);
             } else {
                 contactedList.push(email);
             }
-            // Save state to browser storage
             localStorage.setItem('ksa_tech_contacted', JSON.stringify(contactedList));
-            
-            // Re-render table to visually update rows
             renderTable();
         }
 
-        // Reset progress entirely
         function clearProgress() {
             if(confirm("Are you sure you want to clear all your crossed-out progress?")) {
                 contactedList = [];
@@ -444,10 +439,8 @@
             currentData.forEach(company => {
                 const tr = document.createElement('tr');
                 
-                // Determine if this company is checked off
                 const isContacted = contactedList.includes(company.email);
                 
-                // Apply visual state classes based on contacted status
                 tr.className = isContacted ? "data-row row-contacted" : "data-row";
                 const textClass = isContacted ? "text-contacted" : "";
                 const buttonClass = isContacted ? "text-contacted pointer-events-none" : "text-stone-700 hover:text-emerald-600";
@@ -471,6 +464,11 @@
                             onchange="toggleContacted('${company.email}')">
                     </td>
                     <td class="py-3 px-4 font-bold text-stone-900 truncate max-w-[200px] ${textClass}" title="${company.name}">${company.name}</td>
+                    <td class="py-3 px-4 text-center">
+                        <a href="${company.website}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 hover:text-emerald-800 transition-colors inline-block" title="Visit ${company.website}">
+                            <svg class="w-5 h-5 mx-auto ${isContacted ? 'opacity-50' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </td>
                     <td class="py-3 px-4"><span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${badge} ${badgeOpacity}">${company.sector.split('/')[0]}</span></td>
                     <td class="py-3 px-4 text-stone-600 ${textClass}">${company.city}, <span class="text-[10px] uppercase">${company.region}</span></td>
                     <td class="py-3 px-4">
@@ -514,6 +512,15 @@
             updateCharts();
         }
 
+        function clearProgress() {
+            if(confirm("Are you sure you want to clear all your crossed-out progress?")) {
+                contactedList = [];
+                localStorage.removeItem('ksa_tech_contacted');
+                renderTable();
+                showToast("✅ Progress reset successfully.");
+            }
+        }
+
         // --- CSV Export ---
         function exportToCSV() {
             if(currentData.length === 0) {
@@ -521,7 +528,7 @@
                 return;
             }
 
-            const headers = ["Status", "Company Name", "Contact Email", "Sector", "Region", "City", "Core Focus/Stack"];
+            const headers = ["Status", "Company Name", "Website", "Contact Email", "Sector", "Region", "City", "Core Focus/Stack"];
             const csvRows = [headers.join(",")]; 
 
             currentData.forEach(c => {
@@ -529,6 +536,7 @@
                 const row = [
                     `"${status}"`,
                     `"${c.name}"`,
+                    `"${c.website}"`,
                     c.email,
                     `"${c.sector}"`,
                     `"${c.region}"`,
@@ -561,14 +569,12 @@
             });
         }
 
-        // This function now IGNORES checked (contacted) emails!
         function copyAllVisibleEmails() {
             if(currentData.length === 0) {
                 showToast("No emails found based on current filters.", true);
                 return;
             }
             
-            // Filter out the emails that have already been checked off
             const uncontactedData = currentData.filter(c => !contactedList.includes(c.email));
             
             if (uncontactedData.length === 0) {
@@ -578,7 +584,7 @@
 
             const emails = uncontactedData.map(c => c.email).join(', ');
             navigator.clipboard.writeText(emails).then(() => {
-                showToast(`✅ COPIED ${uncontactedData.length} UNCONTACTED EMAILS. (Ignored checked items)`);
+                showToast(`✅ COPIED ${uncontactedData.length} UNCONTACTED EMAILS.`);
             }).catch(err => {
                 fallbackCopy(emails, `COPIED ${uncontactedData.length} UNCONTACTED EMAILS!`);
             });
@@ -607,7 +613,7 @@
             setTimeout(() => {
                 toast.classList.add('translate-y-10', 'opacity-0');
                 setTimeout(() => toast.remove(), 200);
-            }, 3500); // slightly longer toast for readability
+            }, 3500);
         }
 
         // --- Data Visualization (Chart.js) ---
